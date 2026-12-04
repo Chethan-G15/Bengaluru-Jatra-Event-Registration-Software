@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Event Registration System{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>Bengaluru Jatare</h2>
+
+        <a href="/">Home</a>
+
+       {% if session.get('user_id') %}
+            <a href="/dashboard">Dashboard</a>
+
+            {% if session.get('user_role') == 'admin' %}
+                <a href="{{ url_for('add_event') }}">Add Event</a>
+            {% else %}
+                 <a href="{{ url_for('faq') }}">FAQ</a>
+            {% endif %}
+
+    <a href="/logout">Logout</a>
+
+        {% else %}
+
+            <a href="/register">Register</a>
+            <a href="/login">Login</a>
+
+        {% endif %}
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="{{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Page Content -->
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>

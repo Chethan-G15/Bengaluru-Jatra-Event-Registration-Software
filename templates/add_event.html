@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Event{% endblock %}
+
+{% block content %}
+
+<div class="add-event-page">
+
+    <div class="add-event-card">
+
+        <div class="add-event-header">
+            <h1>Create New Event</h1>
+            <p>Fill in the details below to publish your event.</p>
+        </div>
+
+        <form method="POST">
+
+            <div class="event-form-group">
+                <label>Event Title</label>
+                <input type="text" name="title"
+                       placeholder="Enter event title" required>
+            </div>
+
+            <div class="event-form-group">
+                <label>Description</label>
+                <textarea name="description"
+                          rows="4"
+                          placeholder="Describe your event..."></textarea>
+            </div>
+
+            <div class="event-form-row">
+
+                <div class="event-form-group">
+                    <label>Date</label>
+                    <input type="date" name="date" required>
+                </div>
+
+                <div class="event-form-group">
+                    <label>Location</label>
+                    <input type="text" name="location"
+                           placeholder="Enter event location" required>
+                </div>
+
+            </div>
+
+            <div class="event-form-row">
+
+                <div class="event-form-group">
+                    <label>From Time</label>
+                    <input type="time" name="time_from" required>
+                </div>
+
+                <div class="event-form-group">
+                    <label>To Time</label>
+                    <input type="time" name="time_to" required>
+                </div>
+
+            </div>
+
+            <div class="add-event-actions">
+
+                <button type="submit" class="add-event-btn">
+                    Add Event
+                </button>
+
+                <a href="{{ url_for('dashboard') }}" class="cancel-event-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

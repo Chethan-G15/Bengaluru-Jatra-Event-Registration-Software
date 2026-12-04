@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Event Participants{% endblock %}
+
+{% block content %}
+
+<div class="participants-page">
+
+    <div class="participants-header">
+        <h1>Event Participants</h1>
+        <p>Manage and view registered participants</p>
+    </div>
+
+    <div class="event-info-card">
+
+        <h2>{{ event['title'] }}</h2>
+
+        <div class="event-info-details">
+
+            <p><strong>Date:</strong> {{ event['date'] }}</p>
+
+            <p><strong>Location:</strong> {{ event['location'] }}</p>
+
+            <p>
+                <strong>Time:</strong>
+                {{ event['time_from'] }} - {{ event['time_to'] }}
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="participants-table-card">
+
+        <h2>Booked Users</h2>
+
+        <table class="participants-table">
+
+            <thead>
+                <tr>
+                    <th>Sl. No.</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone Number</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for user in participants %}
+
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ user['name'] }}</td>
+                        <td>{{ user['email'] }}</td>
+                        <td>{{ user['phone'] }}</td>
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="4" class="empty-message">
+                            No users have booked this event yet.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="participants-back">
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+
+</div>
+
+{% endblock %}
